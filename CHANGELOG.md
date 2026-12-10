@@ -1,5 +1,13 @@
 # Changelog
 
+## site-workflow 1.3.0 (2026-12-10)
+
+`review-intake`: a requirement ledger, so no demand in outside feedback drops out between intake and "done".
+- Step 1 builds a ledger saved in the plans folder: one row per demand, quoted verbatim, with a stable ID. A cell or sentence holding several demands becomes several rows; nothing is grouped by section.
+- Step 2 gives every row its own verdict and evidence, then exactly one status: Build / Already built (with evidence) / Declined by owner / Owner's call. A blank or merged row blocks planning.
+- Step 4: every plan item cites ledger IDs, and a coverage check maps every ID to a plan item, an evidenced "already built" or a logged decline.
+- Step 6 verifies against the ledger (not the plan) with evidence per row, runs an unanchored audit (a subagent given only the original feedback and the URL) before reporting, and reports coverage as "N of M requirements: built / already built / declined / not done".
+
 ## site-workflow 1.2.0 (2026-12-09)
 
 `review-intake`, from a real review run:
