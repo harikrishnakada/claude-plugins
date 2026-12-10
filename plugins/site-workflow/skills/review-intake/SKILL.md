@@ -11,35 +11,65 @@ Outside feedback is a claim, not a task list. Verify each point before planning 
 
 Number every distinct point in the feedback, including points that only show up in the screenshots. Quote each one briefly.
 
+**Several pastes:** reviewers often paste the same review twice, the second time with code or classes added. Merge the repeats into one point, and list every place where the pastes **disagree** (a different background, column count, label or number). Each disagreement is a question for the owner, never a silent pick.
+
+**Tag each point** *Visible* (copy, placement, labels, prices, colours, sizes: what a visitor sees) or *Technical* (file paths, class names, hex values, route or anchor ids, rendering strategy, config). Reviewers are often non-technical and paste AI output: visible points are judged as the owner's positioning; technical points are judged against the project's architecture and translated to its standards (tokens instead of hex values, existing components instead of new ones). The owner doesn't need to ask for this each time: it is the default.
+
+**Code samples carry copy.** A pasted TSX/HTML sample is technical, but the words inside it (headings, paragraphs, bullets, button labels) are visible. Pull them out as their own visible points and compare them with the current copy; a sample often quietly shortens or rewrites it.
+
 ## 2. Verify each point
 
-Check each point against the **code** and the **rendered site**. Use the built-in browser preview at 390 and 1440 px, and the live URL if the feedback is about production. Use Explore subagents for wide code searches. For each point, record:
+Check each point against the **code**, the **rendered site** and the **decisions log** (`config.decisionsLog`). Use Explore subagents for wide code searches.
 
-| # | Point | Verdict | Evidence |
-|---|---|---|---|
-| 1 | | Valid / Partly valid / Wrong / Out of date / Owner's call | file:line, a measurement, a screenshot, or what the page actually shows |
+**Preview:** before starting a dev server, check whether one is already running for this project (the framework may refuse a second one, as `next dev` does). Reuse it and say which port you used; don't stop a server you didn't start.
+
+**Survey first.** Run the survey script from the project root against the page the feedback is about:
+
+```
+node "<skill base dir>/scripts/survey.mjs" <url> --widths 390,1440 --quotes <file>
+```
+
+It prints, per section: ground colour, boxed blocks, list items, longest paragraph and paragraphs over 45 words, then flags boxed sections back to back and two sections on the same ground in a row. Put the reviewer's quoted headings, copy and labels in the `--quotes` file (one per line; save it in the scratchpad): lines already on the page mean the point may only describe what's built. Feedback generated from the live site often does.
+
+For each point, record:
+
+| # | Point | Tag | Verdict | Evidence |
+|---|---|---|---|---|
+| 1 | | Visible / Technical | Valid / Partly valid / Wrong / Out of date / Conflicts with logged decision / Owner's call | file:line, a measurement, a screenshot, a survey line, or the decisions-log row |
 
 - **Valid:** the problem exists, with evidence.
 - **Partly valid:** a real problem, but the suggested fix is wrong or too broad.
 - **Wrong or out of date:** the site already does it, or the claim misreads it. Say what the site actually does.
+- **Conflicts with logged decision:** the owner already settled it. Name the dated row. It goes to the owner as "reopen this?", never as a plain "valid": a review never silently overrides a logged decision.
 - **Owner's call:** it depends on a business fact or a preference, such as prices, offers, proof, target buyer, positioning or claims.
 
-Run every point that would change what visitors see through the `ux-gate` classification (hard rule / UX problem / preference / preference with a cost). Block suggestions that would invent proof or claims (H1), however confident the reviewer sounds.
+Run every visible point through the `ux-gate` classification (hard rule / UX problem / preference / preference with a cost). Block suggestions that would invent proof or claims (H1), however confident the reviewer sounds.
 
 ## 3. Interview the owner
 
-For every "Owner's call", and every fact the fix depends on, ask with AskUserQuestion, a few questions per round. Give each option's trade-off in one line. Don't guess prices, proof or capabilities.
+Ask with AskUserQuestion, a few questions per round, each option's trade-off in one line, the recommended option first. Don't guess prices, proof or capabilities. Work in rounds, because later rounds depend on earlier answers:
+
+1. **Choices:** every Owner's call, every logged decision the review would reopen, every disagreement between pastes.
+2. **New copy:** wherever an answer means new or shortened words, draft them and show them in full with the word count (and the limit, if the review sets one). Build only approved words.
+3. **Small labels you drafted** (tags, pill names, badge words) when the review asks for them but gives only an example: list them all in one question for approval.
 
 ## 4. Plan
 
 In plan mode, write the plan to the project's plans folder (`config.plansDir` in `.claude/ux-gate/config.json`, or wherever the project keeps plans). The plan includes:
 - the verdict table
-- what will change, grouped by page or surface, with each change's gate size (S / M / Shared / L)
+- what will change, grouped by page or surface, with each change's gate size (S / M / Shared / L) and the approved words written out
 - what is declined, and why
-- the verification per group (the gate tiers)
+- the verification per group (the gate tiers), at 390, 768, 1024 and 1440 when layouts or columns change
+
+**Design review of the plan.** Before asking to build, review the plan items against impeccable's absolute bans and the brand or product register (side-stripe borders, identical card grids, eyebrows on every section, and so on) and against the build details that break in practice: input validation, label length at phone widths, border widths that shift content, hover-only cues on touch, motion without a reduced-motion state. Add a findings table to the plan: fix the build details in the plan; a ban the review itself asked for is the owner's call. If the owner keeps it, record it as a preference with a cost.
 
 If two or more groups are independent (no shared files, no ordering), propose them as separate sessions once the owner approves the plan.
 
-## 5. After building
+## 5. Build
 
-Log the owner's settled choices in the decisions log, including the points they declined, so the same feedback isn't re-litigated. Report the verdict table, what changed, the check results, and what was left for the owner. Never commit unless asked.
+- **Edit by exact unique text, inside the component you mean.** The same markup often appears in two components of one file. A scripted find-and-replace that takes the first match can change the wrong one. Prefer the Edit tool with enough surrounding context to be unique. After any scripted edit, read `git diff` and check that the hunks sit in the right function before moving on.
+- Re-run the survey after the build: the flags it raised should be gone, and the quotes should still be on the page.
+
+## 6. After building
+
+Log the owner's settled choices in the decisions log, including the points they declined and any ban they kept, so the same feedback isn't re-litigated. Report the verdict table, what changed, the check results, and what was left for the owner. Never commit unless asked.

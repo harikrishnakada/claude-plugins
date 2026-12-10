@@ -1,5 +1,16 @@
 # Changelog
 
+## site-workflow 1.2.0 (2026-12-09)
+
+`review-intake`, from a real review run:
+- Merge repeated pastes and list where they disagree; tag every point Visible or Technical (technical points are translated to the project's standards by default); words inside pasted code samples count as visible copy.
+- New verdict "Conflicts with logged decision", citing the dated decisions-log row.
+- New `scripts/survey.mjs`: per-section ground, boxed blocks, lists and paragraph lengths, flags boxed sections back to back and repeated grounds, and `--quotes` checks whether the reviewer's quoted copy is already on the page.
+- Reuse a running dev server instead of starting a second one.
+- Interview in rounds: choices, then new copy with word counts, then drafted labels.
+- Design review of the plan (impeccable bans + common build breakages) before asking to build; kept bans logged as preferences with a cost.
+- Build step: edit by unique text inside the intended component and check `git diff` hunks after scripted edits.
+
 ## site-workflow 1.1.0 (2026-11-14)
 
 - impeccable is now a plugin dependency and installs with site-workflow.
