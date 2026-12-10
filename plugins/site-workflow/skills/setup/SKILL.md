@@ -13,7 +13,7 @@ Templates are in this skill's `templates/` folder (the base directory shown when
 
 ## 1. Survey the repo (read only)
 
-Use an Explore subagent if the repo is large. Find:
+Use an Explore subagent on a mid-tier model (Sonnet today) if the repo is large; ask it for conclusions, not file dumps. Find:
 
 - **Stack and app folder:** the `package.json` holding the web framework, the dev port, and the build, start, lint and typecheck commands.
 - **`.claude/launch.json`:** the dev-server preview config. Create one if it's missing (step 3).

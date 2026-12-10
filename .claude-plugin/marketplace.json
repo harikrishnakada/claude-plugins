@@ -12,7 +12,7 @@
     {
       "name": "site-workflow",
       "description": "UX gate for every visitor-facing change (evidence vs preference, sized review, scripted verification, decisions log), a setup skill that tailors it to any website repo, and a review-intake skill for outside feedback. Installs impeccable for design craft.",
-      "version": "1.3.0",
+      "version": "1.4.1",
       "source": "./plugins/site-workflow",
       "category": "design",
       "tags": ["ux", "accessibility", "workflow", "website", "review"],

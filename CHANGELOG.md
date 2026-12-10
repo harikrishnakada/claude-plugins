@@ -1,5 +1,42 @@
 # Changelog
 
+## site-workflow 1.4.1 (2026-12-10)
+
+Subagents and model selection, written down from the same review run.
+
+`review-intake`:
+- New **Delegation** section: reading and building go to subagents, judgement stays in the main session.
+  - Models are picked by tier, with today's names as examples: mid-tier (Sonnet) for searches, builders and the unanchored audit; a fast model (Haiku) for a single known lookup. Never a costlier model than the main session's unless the owner asks.
+  - Builders run in parallel only when no two touch the same file; one agent owns any shared file.
+  - Every builder's brief quotes its ledger rows verbatim with IDs and names the files it owns and must not touch; no dev servers, builds or commits.
+  - A builder's "done" isn't evidence: the main session reads each diff against its rows and checks the browser itself.
+- Step 4: independent groups can run as builder subagents or as separate sessions; the plan says which.
+
+`ux-gate`: the gate's order notes that building and scripted checks can be delegated, but the verdict, diff review and browser check stay in the main session.
+
+`setup`: the Explore subagent for large repos runs on a mid-tier model and returns conclusions, not file dumps.
+
+## site-workflow 1.4.0 (2026-12-10)
+
+From a real review run where the owner had to correct the same kinds of slip five times.
+
+`review-intake`:
+- **The feedback answers itself first.** A precise instruction (blueprint row, exact value, class list) beats a summary or an "e.g." line; the resolution is written in the ledger and shown in the plan, not asked. Only equally precise conflicts, gaps the feedback leaves open, and hard standards (WCAG, legal, H1 proof) become interview questions.
+- Rows whose words or figures the feedback states are *Build*, not *Owner's call*; unsourced figures are flagged once. An explicit change to a logged decision goes in the plan as "reopens <row>: <cost>" and is settled by plan approval.
+- **Quote before you recommend:** any departure from the feedback starts with the clause verbatim, read in its own syntax (class lists included), before calling anything contradictory.
+- **Split again before verdicts:** a row holding a general and a specific demand ("alternate cleanly…; never two slate…") becomes two rows, so the general half isn't marked built on the specific half's evidence.
+- **Moved elements:** when the owner moves or reshapes an element, reread the feedback's container, width and alignment rows against the new spot before building.
+- **Post-build survey is a required step** in "After building", before the ledger pass.
+
+
+`review-intake/scripts/survey.mjs`:
+- New `gapAbove` column (content to content, from the previous section) and an "uneven gap" flag against the page median.
+- New "centred narrower block" flag: a block centred in its section but narrower than its content edges, with the inset in px. Blocks inside cards or framed boxes are skipped (padding, not layout).
+- Content edges ignore what `overflow` clips (collapsed accordion panels).
+
+`ux-gate`:
+- Tier M adds a **layout check** when a section or block is added, moved or resized: run the survey at 390 and 1440, clear or explain same-ground, uneven-gap and centred-narrower flags, and report each new block's edges against its neighbours.
+
 ## site-workflow 1.3.0 (2026-12-10)
 
 `review-intake`: a requirement ledger, so no demand in outside feedback drops out between intake and "done".
